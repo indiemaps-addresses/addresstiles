@@ -1,0 +1,285 @@
+{
+  "address_contract": "kartat-address-v1",
+  "address_pilot_status": "partial-observed-coverage",
+  "atp_complete": false,
+  "attribution_url": "https://raw.githubusercontent.com/kvaak-kvaak/indiemaps-alt-preview/southend-test-2026-11-16/attribution.txt",
+  "regions": [
+    {
+      "address_labels": {
+        "bounds": [
+          0.615,
+          51.505,
+          0.825,
+          51.575
+        ],
+        "build_id": "southend-44195624104-1",
+        "bytes": 318365,
+        "format": "pmtiles",
+        "layer": "address_labels",
+        "maxzoom": 17,
+        "minzoom": 17,
+        "sha256": "c8556f30a2783a8fce9540087c80a25ac9e6d74b89126676b389688728ba49bd",
+        "sources": [
+          {
+            "attribution": "© OpenStreetMap contributors",
+            "attribution_url": "https://www.openstreetmap.org/copyright",
+            "licence": "ODbL-1.0",
+            "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+            "source": "OpenStreetMap",
+            "source_date": "2026-11-17T23:02:07Z"
+          }
+        ],
+        "url": "https://raw.githubusercontent.com/indiemaps-addresses/addresstiles/southend-pilot-2026-11-22/pilots/southend-2026-11-22/address-labels-c8556f30a2783a8fce9540087c80a25ac9e6d74b89126676b389688728ba49bd.pmtiles"
+      },
+      "address_search": {
+        "bounds": [
+          0.615,
+          51.505,
+          0.825,
+          51.575
+        ],
+        "build_id": "southend-44195624104-1",
+        "bytes": 97772,
+        "schema": "kartat-address-v1",
+        "sha256": "70628e5d45bb431a4aedab25c285713ab32dc206f3c48d5bb805bd2ca214731a",
+        "sources": [
+          {
+            "attribution": "© OpenStreetMap contributors",
+            "attribution_url": "https://www.openstreetmap.org/copyright",
+            "licence": "ODbL-1.0",
+            "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+            "source": "OpenStreetMap",
+            "source_date": "2026-11-17T23:02:07Z"
+          }
+        ],
+        "url": "https://raw.githubusercontent.com/indiemaps-addresses/addresstiles/southend-pilot-2026-11-22/pilots/southend-2026-11-22/address-catalog-a3e4404d84c92ef9a12d9d4ed5e3d73f152191c787715bd838d820ef877dba44.json"
+      },
+      "bbox": [
+        51.505,
+        0.615,
+        51.575,
+        0.68758355
+      ],
+      "build_id": "259cbb2b36d72457",
+      "details": {
+        "build_id": "259cbb2b36d72457",
+        "bytes": 101781,
+        "database_sha256": "efa2598ca95dce49a8b5eb7da2970e72f2dac53167119897c518c6edcd21f7ef",
+        "enriched_records": 97,
+        "file": "southend-west-details.db.gz",
+        "records": 454,
+        "schema": "indiemaps-place-details-v1",
+        "sha256": "d16024d66cf1ace95cd112af8e32b0b58db662948f05768aacf742bfb2a6b5a1",
+        "uncompressed_bytes": 790528,
+        "url": "https://raw.githubusercontent.com/kvaak-kvaak/indiemaps-alt-preview/southend-test-2026-11-16/november/southend-west/southend-west-details.db.gz"
+      },
+      "id": "southend-west",
+      "name": "Indiemaps Southend-West trial (incomplete ATP coverage)",
+      "postcode_labels": {
+        "bounds": [
+          0.615,
+          51.505,
+          0.825,
+          51.575
+        ],
+        "build_id": "southend-44195624104-1",
+        "bytes": 835018,
+        "format": "pmtiles",
+        "layer": "postcode_labels",
+        "maxzoom": 17,
+        "minzoom": 14,
+        "sha256": "994e2ae444aee55096df20977a1f0bbddd55ef6457078eb20b5b1357a3b8eff7",
+        "sources": [
+          {
+            "attribution": "Contains OS data © Crown copyright and database right 2026; Contains Royal Mail data © Royal Mail copyright and database right 2026; Contains National Statistics data © Crown copyright and database rights 2026",
+            "attribution_url": "https://www.ordnancesurvey.co.uk/products/code-point-open",
+            "licence": "OGL-3.0",
+            "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+            "source": "OS Code-Point Open",
+            "source_date": "2026-11"
+          }
+        ],
+        "url": "https://raw.githubusercontent.com/indiemaps-addresses/addresstiles/southend-pilot-2026-11-22/pilots/southend-2026-11-22/postcode-labels-994e2ae444aee55096df20977a1f0bbddd55ef6457078eb20b5b1357a3b8eff7.pmtiles"
+      },
+      "postcode_search": {
+        "bounds": [
+          0.615,
+          51.505,
+          0.825,
+          51.575
+        ],
+        "build_id": "southend-44195624104-1",
+        "bytes": 254417,
+        "schema": "kartat-address-v1",
+        "sha256": "0d80ffc9b3fa6a35225a8f0aef060a6b133dbe62c646cbc6b3df860c2b66430d",
+        "sources": [
+          {
+            "attribution": "Contains OS data © Crown copyright and database right 2026; Contains Royal Mail data © Royal Mail copyright and database right 2026; Contains National Statistics data © Crown copyright and database rights 2026",
+            "attribution_url": "https://www.ordnancesurvey.co.uk/products/code-point-open",
+            "licence": "OGL-3.0",
+            "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+            "source": "OS Code-Point Open",
+            "source_date": "2026-11"
+          }
+        ],
+        "url": "https://raw.githubusercontent.com/indiemaps-addresses/addresstiles/southend-pilot-2026-11-22/pilots/southend-2026-11-22/postcode-catalog-9ac7e276dedb8b0637474d1f5fdb7ab9aa00fb9ec8046fc69f958475277882f4.json"
+      },
+      "rev": 4001,
+      "search": {
+        "build_id": "259cbb2b36d72457",
+        "bytes": 100665,
+        "database_sha256": "b2c25c178aaf775ff8388cedd5734299ebad5173d2685e52fe685c122822f047",
+        "file": "southend-west-search.db.gz",
+        "records": 454,
+        "schema": "indiemaps-search-v1",
+        "sha256": "e902c467791cf0be81345be48ee65330eb1ff4267a6bdc8d9d127810cd59777d",
+        "uncompressed_bytes": 278528,
+        "url": "https://raw.githubusercontent.com/kvaak-kvaak/indiemaps-alt-preview/southend-test-2026-11-16/november/southend-west/southend-west-search.db.gz"
+      },
+      "sha256": "d9ff381c9e45486e508f2cb8759dccb0042725632b69b401eb97b62c79f99343",
+      "sizeMb": 0.216,
+      "timezone": "Europe/London",
+      "url": "https://raw.githubusercontent.com/kvaak-kvaak/indiemaps-alt-preview/southend-test-2026-11-16/november/southend-west/southend-west.pmtiles"
+    },
+    {
+      "address_labels": {
+        "bounds": [
+          0.615,
+          51.505,
+          0.825,
+          51.575
+        ],
+        "build_id": "southend-44195624104-1",
+        "bytes": 318365,
+        "format": "pmtiles",
+        "layer": "address_labels",
+        "maxzoom": 17,
+        "minzoom": 17,
+        "sha256": "c8556f30a2783a8fce9540087c80a25ac9e6d74b89126676b389688728ba49bd",
+        "sources": [
+          {
+            "attribution": "© OpenStreetMap contributors",
+            "attribution_url": "https://www.openstreetmap.org/copyright",
+            "licence": "ODbL-1.0",
+            "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+            "source": "OpenStreetMap",
+            "source_date": "2026-11-17T23:02:07Z"
+          }
+        ],
+        "url": "https://raw.githubusercontent.com/indiemaps-addresses/addresstiles/southend-pilot-2026-11-22/pilots/southend-2026-11-22/address-labels-c8556f30a2783a8fce9540087c80a25ac9e6d74b89126676b389688728ba49bd.pmtiles"
+      },
+      "address_search": {
+        "bounds": [
+          0.615,
+          51.505,
+          0.825,
+          51.575
+        ],
+        "build_id": "southend-44195624104-1",
+        "bytes": 97772,
+        "schema": "kartat-address-v1",
+        "sha256": "70628e5d45bb431a4aedab25c285713ab32dc206f3c48d5bb805bd2ca214731a",
+        "sources": [
+          {
+            "attribution": "© OpenStreetMap contributors",
+            "attribution_url": "https://www.openstreetmap.org/copyright",
+            "licence": "ODbL-1.0",
+            "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+            "source": "OpenStreetMap",
+            "source_date": "2026-11-17T23:02:07Z"
+          }
+        ],
+        "url": "https://raw.githubusercontent.com/indiemaps-addresses/addresstiles/southend-pilot-2026-11-22/pilots/southend-2026-11-22/address-catalog-a3e4404d84c92ef9a12d9d4ed5e3d73f152191c787715bd838d820ef877dba44.json"
+      },
+      "bbox": [
+        51.505,
+        0.68758355,
+        51.575,
+        0.825
+      ],
+      "build_id": "dbb61bf80f53ad20",
+      "details": {
+        "build_id": "dbb61bf80f53ad20",
+        "bytes": 193932,
+        "database_sha256": "e21cbbd33263c834d1c489bc113ddc6dd7fd0003667f0411deab5f627cb1577f",
+        "enriched_records": 173,
+        "file": "southend-east-details.db.gz",
+        "records": 907,
+        "schema": "indiemaps-place-details-v1",
+        "sha256": "f190b68c929319b4161776ff8ed9b9927817e6d96fc8a861ebac78c548049f14",
+        "uncompressed_bytes": 1503232,
+        "url": "https://raw.githubusercontent.com/kvaak-kvaak/indiemaps-alt-preview/southend-test-2026-11-16/november/southend-east/southend-east-details.db.gz"
+      },
+      "id": "southend-east",
+      "name": "Indiemaps Southend-East trial (incomplete ATP coverage)",
+      "postcode_labels": {
+        "bounds": [
+          0.615,
+          51.505,
+          0.825,
+          51.575
+        ],
+        "build_id": "southend-44195624104-1",
+        "bytes": 835018,
+        "format": "pmtiles",
+        "layer": "postcode_labels",
+        "maxzoom": 17,
+        "minzoom": 14,
+        "sha256": "994e2ae444aee55096df20977a1f0bbddd55ef6457078eb20b5b1357a3b8eff7",
+        "sources": [
+          {
+            "attribution": "Contains OS data © Crown copyright and database right 2026; Contains Royal Mail data © Royal Mail copyright and database right 2026; Contains National Statistics data © Crown copyright and database rights 2026",
+            "attribution_url": "https://www.ordnancesurvey.co.uk/products/code-point-open",
+            "licence": "OGL-3.0",
+            "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+            "source": "OS Code-Point Open",
+            "source_date": "2026-11"
+          }
+        ],
+        "url": "https://raw.githubusercontent.com/indiemaps-addresses/addresstiles/southend-pilot-2026-11-22/pilots/southend-2026-11-22/postcode-labels-994e2ae444aee55096df20977a1f0bbddd55ef6457078eb20b5b1357a3b8eff7.pmtiles"
+      },
+      "postcode_search": {
+        "bounds": [
+          0.615,
+          51.505,
+          0.825,
+          51.575
+        ],
+        "build_id": "southend-44195624104-1",
+        "bytes": 254417,
+        "schema": "kartat-address-v1",
+        "sha256": "0d80ffc9b3fa6a35225a8f0aef060a6b133dbe62c646cbc6b3df860c2b66430d",
+        "sources": [
+          {
+            "attribution": "Contains OS data © Crown copyright and database right 2026; Contains Royal Mail data © Royal Mail copyright and database right 2026; Contains National Statistics data © Crown copyright and database rights 2026",
+            "attribution_url": "https://www.ordnancesurvey.co.uk/products/code-point-open",
+            "licence": "OGL-3.0",
+            "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+            "source": "OS Code-Point Open",
+            "source_date": "2026-11"
+          }
+        ],
+        "url": "https://raw.githubusercontent.com/indiemaps-addresses/addresstiles/southend-pilot-2026-11-22/pilots/southend-2026-11-22/postcode-catalog-9ac7e276dedb8b0637474d1f5fdb7ab9aa00fb9ec8046fc69f958475277882f4.json"
+      },
+      "rev": 4001,
+      "search": {
+        "build_id": "dbb61bf80f53ad20",
+        "bytes": 190939,
+        "database_sha256": "1710ef7a60c3002b28c803e41366c17a820f79d638d5558e2b5c3b89849d443e",
+        "file": "southend-east-search.db.gz",
+        "records": 907,
+        "schema": "indiemaps-search-v1",
+        "sha256": "da9f68e9cab864415f32899165821c79c67b2d85e40b84970cb82391b882ca2b",
+        "uncompressed_bytes": 462848,
+        "url": "https://raw.githubusercontent.com/kvaak-kvaak/indiemaps-alt-preview/southend-test-2026-11-16/november/southend-east/southend-east-search.db.gz"
+      },
+      "sha256": "a62a8dffcfece6bf67c9521d51764a2fed99ccda1a2995e7e814a09e9a45da33",
+      "sizeMb": 0.384,
+      "timezone": "Europe/London",
+      "url": "https://raw.githubusercontent.com/kvaak-kvaak/indiemaps-alt-preview/southend-test-2026-11-16/november/southend-east/southend-east.pmtiles"
+    }
+  ],
+  "release_ready": false,
+  "status": "device-test-preview",
+  "address_repository": "https://github.com/indiemaps-addresses/addresstiles"
+}

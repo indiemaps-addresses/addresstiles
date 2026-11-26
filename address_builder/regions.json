@@ -1,0 +1,18 @@
+{
+  "southend": {"country":"GB","bounds":[0.615,51.505,0.825,51.575],"aliases":["Southend","Southend-on-Sea"],"coverage":"unknown"},
+  "stockholm-centre": {"country":"SE","bounds":[18.04,59.31,18.09,59.35],"aliases":["Stockholm"],"coverage":"unknown"},
+  "bucharest-centre": {"country":"RO","bounds":[26.08,44.41,26.13,44.45],"aliases":["București","Bucharest"],"coverage":"unknown"},
+  "budapest-centre": {"country":"HU","bounds":[19.02,47.48,19.07,47.52],"aliases":["Budapest"],"coverage":"unknown"},
+  "chisinau-centre": {"country":"MD","bounds":[28.81,47.00,28.86,47.04],"aliases":["Chișinău","Chisinau"],"coverage":"unknown"},
+  "dublin-centre": {"country":"IE","bounds":[-6.28,53.33,-6.23,53.37],"aliases":["Dublin","Baile Átha Cliath"],"coverage":"unknown"},
+  "brussels-centre": {"country":"BE","bounds":[4.33,50.83,4.38,50.87],"aliases":["Brussels","Bruxelles","Brussel"],"coverage":"unknown"},
+  "ljubljana-centre": {"country":"SI","bounds":[14.48,46.03,14.53,46.07],"aliases":["Ljubljana"],"coverage":"unknown"},
+  "zagreb-centre": {"country":"HR","bounds":[15.95,45.79,16.00,45.83],"aliases":["Zagreb"],"coverage":"unknown"},
+  "sarajevo-centre": {"country":"BA","bounds":[18.39,43.84,18.44,43.88],"aliases":["Sarajevo"],"coverage":"unknown"},
+  "belgrade-centre": {"country":"RS","bounds":[20.43,44.80,20.48,44.84],"aliases":["Beograd","Belgrade","Београд"],"coverage":"unknown"},
+  "podgorica-centre": {"country":"ME","bounds":[19.24,42.42,19.29,42.46],"aliases":["Podgorica","Подгорица"],"coverage":"unknown"},
+  "skopje-centre": {"country":"MK","bounds":[21.41,41.98,21.46,42.02],"aliases":["Skopje","Скопје"],"coverage":"unknown"},
+  "tirana-centre": {"country":"AL","bounds":[19.79,41.31,19.84,41.35],"aliases":["Tirana","Tiranë"],"coverage":"unknown"},
+  "pristina-centre": {"country":"XK","bounds":[21.14,42.64,21.19,42.68],"aliases":["Pristina","Prishtinë","Приштина"],"coverage":"unknown"},
+  "sofia-centre": {"country":"BG","bounds":[23.30,42.68,23.35,42.72],"aliases":["Sofia","София"],"coverage":"unknown"}
+}

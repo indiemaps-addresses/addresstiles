@@ -1,0 +1,60 @@
+name: Independent European address locality pilot
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: Bounded city-centre audit (not country coverage)
+        required: true
+        type: choice
+        options:
+          - stockholm-centre
+          - bucharest-centre
+          - budapest-centre
+          - chisinau-centre
+          - dublin-centre
+          - brussels-centre
+          - ljubljana-centre
+          - zagreb-centre
+          - sarajevo-centre
+          - belgrade-centre
+          - podgorica-centre
+          - skopje-centre
+          - tirana-centre
+          - pristina-centre
+          - sofia-centre
+  pull_request:
+    paths:
+      - '.github/workflows/address-region.yml'
+permissions:
+  contents: read
+concurrency:
+  group: address-region-${{ inputs.region || 'brussels-centre' }}
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ADDRESS_REGION: ${{ inputs.region || 'brussels-centre' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s address_builder/tests -v
+      - run: python -m address_builder.acquire --region "$ADDRESS_REGION"
+      - name: Build locality search and measured coverage
+        run: >-
+          python -m address_builder.build --region "$ADDRESS_REGION"
+          --input address-input/observations.jsonl --out address-output
+          --build-id "$ADDRESS_REGION-${{ github.run_id }}-${{ github.run_attempt }}"
+          --base-url "https://github.com/${{ github.repository }}/releases/download/$ADDRESS_REGION-${{ github.run_id }}-${{ github.run_attempt }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: address-${{ env.ADDRESS_REGION }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            address-input/
+            address-output/
+          if-no-files-found: error
+          retention-days: 30

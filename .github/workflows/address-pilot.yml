@@ -1,37 +1,42 @@
-name: Independent Southend address pilot
+name: Build and publish Southend address tiles
 on:
+  schedule:
+    - cron: '23 4 1 * *'
   workflow_dispatch:
   pull_request:
     paths:
       - 'address_builder/**'
       - '.github/workflows/address-pilot.yml'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: address-pilot-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  pilot:
+  publish:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s address_builder/tests -v
-      - name: Acquire bounded address objects, without POI filtering
+      - name: Acquire bounded address objects
         run: python -m address_builder.acquire
       - run: python -m pip install pyproj==3.7.2
-      - name: Acquire checksum-verified GB postcodes and clip to pilot
+      - name: Acquire official GB postcode points
         run: python -m address_builder.postcodes
-      - name: Build independent search chunks and coverage report
+      - name: Set immutable release identity
+        run: echo "BUILD_TAG=southend-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_ENV"
+      - name: Build searchable address and postcode chunks
         run: >-
           python -m address_builder.build
           --input address-input/observations.jsonl
           --out address-output
-          --build-id southend-${{ github.run_id }}-${{ github.run_attempt }}
-          --base-url https://github.com/${{ github.repository }}/releases/download/southend-${{ github.run_id }}-${{ github.run_attempt }}
+          --build-id "$BUILD_TAG"
+          --base-url "https://github.com/${GITHUB_REPOSITORY}/releases/download/$BUILD_TAG"
       - name: Cache pinned label compiler
         id: compiler
         uses: actions/cache@v4
@@ -44,16 +49,53 @@ jobs:
           git clone https://github.com/felt/tippecanoe.git /tmp/tippecanoe-build
           git -C /tmp/tippecanoe-build checkout 68ab8dcc229f95b8b25877697d5e8d66783af503
           make -C /tmp/tippecanoe-build -j2
-      - name: Build and decode-verify optional address and postcode labels
+      - name: Build and verify map label tiles
         run: |
           export PATH="/tmp/tippecanoe-build:$PATH"
-          python -m address_builder.labels --input address-input/observations.jsonl --out address-output --base-url https://github.com/${{ github.repository }}/releases/download/southend-${{ github.run_id }}-${{ github.run_attempt }}
+          python -m address_builder.labels --input address-input/observations.jsonl --out address-output --base-url "https://github.com/${GITHUB_REPOSITORY}/releases/download/$BUILD_TAG"
+      - name: Create immutable release and upload complete products
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$BUILD_TAG" address-output/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Southend address tiles $BUILD_TAG" \
+            --notes "Monthly Southend address and postcode refresh. Review coverage-report.json and ATTRIBUTION.txt. Previous release is retained."
+      - name: Update latest directory pointer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          root=pathlib.Path('address-output')
+          pilot=json.loads((root/'pilot-manifest.json').read_text())
+          directory={'schema':'kartat-address-directory-v1','generated_at':'${{ github.run_id }}','regions':[{'id':'southend','country':'GB','bounds':[0.615,51.505,0.825,51.575],'aliases':['Southend','Southend-on-Sea'],'coverage':'partial','products':{k:v for k,v in pilot.items() if k in ('address_search','postcode_search','address_labels','postcode_labels')}}]}
+          pathlib.Path('latest').mkdir(exist_ok=True)
+          pathlib.Path('latest/directory.json').write_text(json.dumps(directory,ensure_ascii=False,sort_keys=True,separators=(',',':')))
+          pathlib.Path('latest/manifest.json').write_text(json.dumps(pilot,ensure_ascii=False,sort_keys=True,separators=(',',':')))
+          PY
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add latest
+          git commit -m "Update Southend address directory to $BUILD_TAG"
+          git push origin HEAD:main
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: southend-address-${{ github.run_id }}-${{ github.run_attempt }}
+          name: southend-address-audit-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            address-input/
-            address-output/
-          if-no-files-found: error
+            address-input/acquisition.json
+            address-input/postcode-acquisition.json
+            address-output/coverage-report.json
+            address-output/label-verification.json
+          if-no-files-found: warn
           retention-days: 30
+  validate-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s address_builder/tests -v
